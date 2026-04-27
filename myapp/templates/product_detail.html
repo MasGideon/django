@@ -1,6 +1,7 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
+ 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,52 +13,213 @@
     <style>
         :root {
             --purple-gradient: linear-gradient(90deg, #6222cc 0%, #9333ea 100%);
+            --blue-gradient: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
             --orange-primary: #f97316;
             --orange-hover: #ea580c;
+            --yellow-active: #facc15;
+            --light-gray: #f3f4f6;
             --text-dark: #1f2937;
             --text-muted: #6b7280;
             --white: #ffffff;
-            --light-gray: #f9fafb;
-            --radius-lg: 1.5rem;
-            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-full: 9999px;
+            --radius-lg: 1rem;
+            --radius-md: 0.5rem;
         }
-
+ 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+ 
         body {
             font-family: 'Inter', sans-serif;
             color: var(--text-dark);
             line-height: 1.6;
             background: #fff;
         }
-
-        /* --- Header / Nav --- */
-        .nav {
-            background: var(--purple-gradient);
-            padding: 1rem 5%;
+ 
+        /* --- Top Info Bar (Shared with Home) --- */
+        .top-info-bar {
+            background-color: var(--light-gray);
+            padding: 0.6rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: white;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .back-btn {
-            color: white;
-            text-decoration: none;
+            font-size: 0.85rem;
+            color: #333;
             font-weight: 600;
+        }
+ 
+        .top-info-bar .welcome-text span {
+            color: #d00;
+        }
+ 
+        .top-info-bar .contact-info {
+            display: flex;
+            gap: 1.5rem;
+        }
+ 
+        .top-info-bar .contact-item {
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            color: #333;
+            text-decoration: none;
         }
-
-        /* --- Course Banner --- */
+ 
+        .top-info-bar .contact-item i {
+            color: #d00;
+            font-size: 1.1rem;
+        }
+ 
+        /* --- Navigation Bar (Shared with Home) --- */
+        .main-nav-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+ 
+        .main-nav {
+            background: var(--purple-gradient);
+            padding: 0.75rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+        }
+ 
+        /* --- Promo Strip Ticker --- */
+        .promo-strip {
+            background: #4c1d95;
+            color: white;
+            padding: 8px 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+ 
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: ticker-animation 20s linear infinite;
+        }
+ 
+        .ticker-content span {
+            display: inline-block;
+            padding-right: 50px;
+        }
+ 
+        @keyframes ticker-animation {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+ 
+        .promo-strip:hover .ticker-content {
+            animation-play-state: paused;
+        }
+ 
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+ 
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #22c55e;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+ 
+        .logo-circle img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+ 
+        /* Search Bar */
+        .search-container {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 2rem;
+            position: relative;
+        }
+ 
+        .search-bar {
+            width: 100%;
+            padding: 0.6rem 1.25rem 0.6rem 2.75rem;
+            border-radius: var(--radius-full);
+            border: none;
+            outline: none;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.2s ease;
+        }
+ 
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+ 
+        /* Nav Menu */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+ 
+        .nav-link {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+ 
+        .nav-link:hover {
+            color: var(--yellow-active);
+        }
+ 
+        .enroll-btn {
+            background-color: var(--orange-primary);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+ 
+        .enroll-btn:hover {
+            background-color: var(--orange-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+ 
+        /* --- Course Content Styles --- */
         .course-banner {
             background: #f3f0ff;
             padding: 5rem 10%;
@@ -66,7 +228,7 @@
             gap: 4rem;
             align-items: center;
         }
-
+ 
         .banner-content h1 {
             font-size: 3rem;
             font-weight: 800;
@@ -74,7 +236,7 @@
             margin-bottom: 1.5rem;
             color: #1f2937;
         }
-
+ 
         .course-badge {
             display: inline-block;
             padding: 0.5rem 1rem;
@@ -85,7 +247,7 @@
             font-size: 0.9rem;
             margin-bottom: 1.5rem;
         }
-
+ 
         .banner-meta {
             display: flex;
             gap: 2rem;
@@ -93,17 +255,17 @@
             font-weight: 600;
             color: #4b5563;
         }
-
+ 
         .banner-meta span {
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
-
+ 
         .banner-meta i {
             color: var(--purple-gradient);
         }
-
+ 
         .banner-image {
             width: 100%;
             border-radius: var(--radius-lg);
@@ -111,21 +273,20 @@
             overflow: hidden;
             background: white;
         }
-
+ 
         .banner-image img {
             width: 100%;
             height: auto;
             display: block;
         }
-
-        /* --- Content Section --- */
+ 
         .course-details {
             padding: 5rem 10%;
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 4rem;
         }
-
+ 
         .description-box h2 {
             font-size: 2rem;
             margin-bottom: 1.5rem;
@@ -133,20 +294,19 @@
             display: inline-block;
             padding-bottom: 0.5rem;
         }
-
+ 
         .description-box p {
             font-size: 1.1rem;
             color: #4b5563;
             white-space: pre-line;
         }
-
-        /* --- Sticky Sidebar --- */
+ 
         .sidebar {
             position: sticky;
-            top: 100px;
+            top: 150px;
             height: fit-content;
         }
-
+ 
         .enroll-card {
             background: white;
             border-radius: var(--radius-lg);
@@ -155,19 +315,19 @@
             border: 1px solid #eee;
             text-align: center;
         }
-
+ 
         .enroll-card h3 {
             font-size: 1.5rem;
             margin-bottom: 1rem;
         }
-
+ 
         .price-tag {
             font-size: 2.5rem;
             font-weight: 800;
             color: var(--text-dark);
             margin-bottom: 1.5rem;
         }
-
+ 
         .btn-enroll-now {
             display: block;
             background: var(--orange-primary);
@@ -180,18 +340,18 @@
             transition: all 0.3s;
             margin-bottom: 1.5rem;
         }
-
+ 
         .btn-enroll-now:hover {
             background: var(--orange-hover);
             transform: translateY(-5px);
             box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
         }
-
+ 
         .feature-list {
             text-align: left;
             list-style: none;
         }
-
+ 
         .feature-list li {
             padding: 0.75rem 0;
             border-bottom: 1px solid #f3f4f6;
@@ -201,12 +361,15 @@
             font-size: 0.95rem;
             color: #4b5563;
         }
-
+ 
         .feature-list li i {
             color: #22c55e;
         }
-
+ 
         @media (max-width: 1024px) {
+            .nav-menu, .search-container, .enroll-btn {
+                display: none;
+            }
             .course-banner, .course-details {
                 grid-template-columns: 1fr;
                 padding: 4rem 5%;
@@ -218,17 +381,233 @@
                 font-size: 2.25rem;
             }
         }
+        /* --- Footer Section --- */
+        .site-footer {
+            background: linear-gradient(135deg, #4c1d95, #6d28d9);
+            color: var(--white);
+            padding: 5rem 10% 2rem;
+            font-family: 'Inter', sans-serif;
+            margin-top: 5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--yellow-active);
+        }
+
+        .footer-logo-box {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #22c55e;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .footer-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .address-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .footer-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-list a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-list a:hover {
+            opacity: 1;
+            color: var(--yellow-active);
+            transform: translateX(5px);
+        }
+
+        .contact-info-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-align: left;
+        }
+
+        .contact-info-list i {
+            color: var(--yellow-active);
+            margin-top: 3px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--white);
+            color: #6222cc;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 1200px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-footer {
+                padding: 4rem 5% 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-col h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .contact-info-list li {
+                justify-content: center;
+            }
+            .footer-logo-box {
+                display: flex;
+                justify-content: center;
+            }
+        }
     </style>
 </head>
-
+ 
 <body>
-    <nav class="nav">
-        <a href="{% url 'home' %}" class="back-btn">
-            <i class="fas fa-arrow-left"></i> Back to Courses
-        </a>
-        <div style="font-weight: 800; font-size: 1.2rem;">VETRI</div>
-    </nav>
-
+    <!-- Top Info Bar (Consistent with Home) -->
+    <div class="top-info-bar">
+        <div class="welcome-text">Welcome to <span>VETRI</span> TECHNOLOGY SOLUTIONS</div>
+        <div class="contact-info">
+            <a href="mailto:vetritechnologysolutions@gmail.com" class="contact-item">
+                <i class="far fa-envelope"></i>
+                <span>vetritechnologysolutions@gmail.com</span>
+            </a>
+            <a href="tel:8438558527" class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>8438558527</span>
+            </a>
+        </div>
+    </div>
+ 
+    <!-- Main Navigation Bar (Consistent with Home) -->
+    <header class="main-nav-container" id="main-nav">
+        <!-- Promo Strip Ticker -->
+        <div class="promo-strip">
+            <div class="ticker-content">
+                <span>India's Best IT Training & Placement Institute 🏆</span>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <img src="{% static 'logo.png' %}" alt="VETRI Logo">
+                </div>
+            </div>
+ 
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-bar" placeholder="Search courses or categories...">
+            </div>
+ 
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'all_courses' %}" class="nav-link">Courses</a></li>
+                <li><a href="#" class="nav-link">About Us</a></li>
+                <li><a href="#" class="nav-link">Contact Us</a></li>
+            </ul>
+ 
+            <a href="#" class="enroll-btn">Enroll Now</a>
+        </nav>
+    </header>
+ 
     <header class="course-banner">
         <div class="banner-content">
             <span class="course-badge">{{ product.category.name }}</span>
@@ -249,7 +628,7 @@
             {% endif %}
         </div>
     </header>
-
+ 
     <main class="course-details">
         <div class="description-box">
             <h2>Course Description</h2>
@@ -265,11 +644,11 @@
                 </ul>
             </div>
         </div>
-
+ 
         <aside class="sidebar">
             <div class="enroll-card">
                 <h3>Enroll Today</h3>
-                <div class="price-tag">₹{{ product.price }}</div>
+                <div class="price-tag">₹{{ product.price|floatformat:0 }}</div>
                 <a href="#" class="btn-enroll-now">ENROLL NOW</a>
                 <ul class="feature-list">
                     <li><i class="fas fa-video"></i> Live Interactive Sessions</li>
@@ -280,10 +659,81 @@
             </div>
         </aside>
     </main>
+ 
+    <!-- Professional Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <!-- Column 1: Logo & Address -->
+            <div class="footer-col">
+                <div class="footer-logo-box">
+                    <div class="footer-logo">
+                        <img src="{% static 'logo.png' %}" alt="VETRI Logo">
+                    </div>
+                </div>
+                <h3>Address</h3>
+                <p class="address-text">
+                    SURANDAI BUS STAND BACKSIDE,<br>
+                    SURANDAI, TENKASI – 627 859
+                </p>
+            </div>
 
-    <footer style="background: #1f2937; color: white; padding: 3rem 10%; text-align: center; margin-top: 5rem;">
-        <p>&copy; 2026 VETRI TECHNOLOGY SOLUTIONS. All Rights Reserved.</p>
+            <!-- Column 2: Quick Links -->
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-list">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="{% url 'all_courses' %}">Courses</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Support -->
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul class="footer-list">
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Our Network -->
+            <div class="footer-col">
+                <h3>Our Network</h3>
+                <ul class="footer-list">
+                    <li><a href="#">Vetri Technology Solution (VTS)</a></li>
+                    <li><a href="#">Vetri IT System (VIS)</a></li>
+                    <li><a href="#">Vetri Consultancy Services (VCS)</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 5: Get In Touch -->
+            <div class="footer-col">
+                <h3>Get In Touch</h3>
+                <ul class="contact-info-list">
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+91- 8438558527</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>vetritechnologysolution@gmail.com</span>
+                    </li>
+                </ul>
+                
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 VETRI TECHNOLOGY SOLUTIONS. All Rights Reserved.</p>
+        </div>
     </footer>
 </body>
-
+ 
 </html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | VETRI TECHNOLOGY SOLUTIONS</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --purple-gradient: linear-gradient(90deg, #6222cc 0%, #9333ea 100%);
+            --orange-primary: #f97316;
+            --orange-hover: #ea580c;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --white: #ffffff;
+            --light-gray: #f9fafb;
+            --radius-lg: 1.5rem;
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: #fff;
+        }
+
+        /* --- Header / Nav --- */
+        .nav {
+            background: var(--purple-gradient);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- Course Banner --- */
+        .course-banner {
+            background: #f3f0ff;
+            padding: 5rem 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .banner-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+        }
+
+        .course-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--purple-gradient);
+            color: white;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .banner-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .banner-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .banner-meta i {
+            color: var(--purple-gradient);
+        }
+
+        .banner-image {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            background: white;
+        }
+
+        .banner-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Content Section --- */
+        .course-details {
+            padding: 5rem 10%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+        }
+
+        .description-box h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #ede9fe;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .description-box p {
+            font-size: 1.1rem;
+            color: #4b5563;
+            white-space: pre-line;
+        }
+
+        /* --- Sticky Sidebar --- */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .enroll-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        .enroll-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-enroll-now {
+            display: block;
+            background: var(--orange-primary);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-enroll-now:hover {
+            background: var(--orange-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
+        }
+
+        .feature-list {
+            text-align: left;
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: #4b5563;
+        }
+
+        .feature-list li i {
+            color: #22c55e;
+        }
+
+        @media (max-width: 1024px) {
+            .course-banner, .course-details {
+                grid-template-columns: 1fr;
+                padding: 4rem 5%;
+            }
+            .sidebar {
+                position: static;
+            }
+            .banner-content h1 {
+                font-size: 2.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav">
+        <a href="{% url 'home' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Courses
+        </a>
+        <div style="font-weight: 800; font-size: 1.2rem;">VETRI</div>
+    </nav>
+
+    <header class="course-banner">
+        <div class="banner-content">
+            <span class="course-badge">{{ product.category.name }}</span>
+            <h1>{{ product.name }}</h1>
+            <div class="banner-meta">
+                <span><i class="far fa-clock"></i> {{ product.duration }}</span>
+                <span><i class="fas fa-signal"></i> {{ product.level }}</span>
+            </div>
+            <div class="banner-meta">
+                <span><i class="fas fa-certificate"></i> Certification Included</span>
+            </div>
+        </div>
+        <div class="banner-image">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+            <div style="height: 300px; display: flex; align-items: center; justify-content: center; background: #ddd;">No Image Available</div>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="course-details">
+        <div class="description-box">
+            <h2>Course Description</h2>
+            <p>{{ product.description }}</p>
+            
+            <div style="margin-top: 3rem;">
+                <h2>What you'll learn</h2>
+                <ul class="feature-list" style="margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <li><i class="fas fa-check-circle"></i> Industry Standard Skills</li>
+                    <li><i class="fas fa-check-circle"></i> Hands-on Projects</li>
+                    <li><i class="fas fa-check-circle"></i> Interview Preparation</li>
+                    <li><i class="fas fa-check-circle"></i> Lifetime Access</li>
+                </ul>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="enroll-card">
+                <h3>Enroll Today</h3>
+                <div class="price-tag">₹{{ product.price }}</div>
+                <a href="#" class="btn-enroll-now">ENROLL NOW</a>
+                <ul class="feature-list">
+                    <li><i class="fas fa-video"></i> Live Interactive Sessions</li>
+                    <li><i class="fas fa-file-pdf"></i> Study Materials (PDF)</li>
+                    <li><i class="fas fa-briefcase"></i> 100% Placement Support</li>
+                    <li><i class="fas fa-headset"></i> Dedicated Mentorship</li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <footer style="background: #1f2937; color: white; padding: 3rem 10%; text-align: center; margin-top: 5rem;">
+        <p>&copy; 2026 VETRI TECHNOLOGY SOLUTIONS. All Rights Reserved.</p>
+    </footer>
+</body>
+
+</html>
